@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:configure="org.fossify.calendar.activities.WidgetMonthlyConfigureActivity"
     android:initialLayout="@layout/fragment_month"
     android:minWidth="@dimen/min_widget_width"
@@ -8,6 +9,8 @@
     android:minResizeHeight="110dp"
     android:previewImage="@drawable/img_widget_monthly_preview"
     android:resizeMode="horizontal|vertical"
+    android:widgetFeatures="reconfigurable"
+    tools:targetApi="28"
     android:targetCellWidth="4"
     android:targetCellHeight="4"
     android:updatePeriodMillis="3600000" />
