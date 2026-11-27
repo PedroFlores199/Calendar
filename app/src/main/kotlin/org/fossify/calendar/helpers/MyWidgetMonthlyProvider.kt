@@ -19,6 +19,7 @@ import org.fossify.calendar.interfaces.MonthlyCalendar
 import org.fossify.calendar.models.DayMonthly
 import org.fossify.calendar.models.Event
 import org.fossify.commons.extensions.*
+import org.fossify.commons.helpers.HIGHER_ALPHA
 import org.fossify.commons.helpers.MEDIUM_ALPHA
 import org.joda.time.DateTime
 import org.joda.time.DateTimeConstants
@@ -170,7 +171,7 @@ class MyWidgetMonthlyProvider : AppWidgetProvider() {
                     val shouldDim = (slotEvent.isTask() && slotEvent.isTaskCompleted() && dimCompletedTasks)
                         || (dimPastEvents && slotEvent.isPastEvent && !slotEvent.isTask())
                     if (shouldDim) {
-                        eventTextColor = eventTextColor.adjustAlpha(MEDIUM_ALPHA)
+                        eventTextColor = eventTextColor.adjustAlpha(HIGHER_ALPHA)
                     }
                     val dayIndices = eventDayIndices[key]!!
                     val prevInRun = i > 0 && i % 7 != 0 && dayIndices.contains(i - 1)
@@ -187,6 +188,13 @@ class MyWidgetMonthlyProvider : AppWidgetProvider() {
                         setTextSize(R.id.day_monthly_event_id, eventFontSize)
                         setInt(R.id.day_monthly_event_id, "setMinHeight", eventRowHeight)
                         setInt(R.id.day_monthly_event_background, "setColorFilter", slotEvent.color)
+                        // Dim the background too, like MonthView does in the app; dimming only the
+                        // title left past events almost indistinguishable from upcoming ones.
+                        setInt(
+                            R.id.day_monthly_event_background,
+                            "setImageAlpha",
+                            if (shouldDim) (255 * MEDIUM_ALPHA).toInt() else 255
+                        )
                         val title = if (showTitle) slotEvent.title.replace(" ", "\u00A0") else ""
                         setText(R.id.day_monthly_event_id, title)
                         setVisibleIf(R.id.day_monthly_task_image, showTitle && slotEvent.isTask())
