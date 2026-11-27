@@ -84,6 +84,16 @@ class WidgetListConfigureActivity : SimpleActivity() {
             binding.configWidgetPreview.widgetHeaderInclude.widgetHeader.beVisibleIf(binding.showWidgetHeader.isChecked)
         }
 
+        // When an existing widget is reconfigured from the launcher, start from its own settings
+        ensureBackgroundThread {
+            val existing = widgetsDB.getWidgetWithWidgetId(mWidgetId) ?: return@ensureBackgroundThread
+            runOnUiThread {
+                updateSelectedPeriod(existing.period)
+                binding.showWidgetHeader.isChecked = existing.header
+                binding.configWidgetPreview.widgetHeaderInclude.widgetHeader.beVisibleIf(existing.header)
+            }
+        }
+
         updateTextColors(binding.periodPickerHolder)
     }
 
