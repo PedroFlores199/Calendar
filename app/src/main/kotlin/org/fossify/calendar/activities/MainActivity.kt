@@ -894,7 +894,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
 
         val dateFormats = getDateFormats()
         val yearDateFormats = getDateFormatsWithYear()
-        val existingEvents = if (birthdays) eventsDB.getBirthdays() else eventsDB.getAnniversaries()
+        val existingEvents =
+            (if (birthdays) eventsDB.getBirthdays() else eventsDB.getAnniversaries()).toMutableList()
         val importIDs = HashMap<String, Long>()
         existingEvents.forEach {
             importIDs[it.importId] = it.startTS
@@ -967,6 +968,8 @@ class MainActivity : SimpleActivity(), RefreshRecyclerViewListener {
                             eventsHelper.insertEvent(event, false, false) {
                                 eventsAdded++
                             }
+                            // the same person can exist as several contacts (e.g. local and CardDAV)
+                            existingEvents.add(event)
                         }
                     }
                     break
